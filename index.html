@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VoteWise AI is a futuristic civic assistant that explains elections, voter eligibility, timelines, and voting steps in simple language.">
+  <meta name="theme-color" content="#08111f">
+  <title>VoteWise AI 2.0 - Civic Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+</head>
+<body data-theme="dark">
+  <a class="skip-link" href="#assistant">Skip to assistant</a>
+
+  <div class="page-shell" id="pageShell">
+    <div class="noise-layer" aria-hidden="true"></div>
+    <div class="aurora aurora-one" aria-hidden="true"></div>
+    <div class="aurora aurora-two" aria-hidden="true"></div>
+    <div class="aurora aurora-three" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <header class="topbar glass-card">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">V</div>
+        <div>
+          <p class="eyebrow">VoteWise AI</p>
+          <h1>Next-Gen Civic Intelligence</h1>
+          <p class="subtitle">Understand elections, eligibility, timelines, and voting steps with a calm AI guide.</p>
+        </div>
+      </div>
+
+      <nav class="topnav" aria-label="Primary">
+        <a href="#onboarding">Onboarding</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <button class="icon-pill" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle color theme">Theme</button>
+        <button class="icon-pill" id="voiceToggle" type="button" aria-pressed="false" aria-label="Toggle voice narration">Voice</button>
+        <button class="primary-btn compact" id="settingsButton" type="button">AI Settings</button>
+      </div>
+    </header>
+
+    <main class="layout" id="mainContent">
+      <section class="hero section-card reveal-on-load" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Premium civic guidance for 2026</p>
+          <h2 id="heroTitle">Understand Elections Smarter with AI</h2>
+          <p class="hero-text">Your intelligent civic assistant for voting guidance, eligibility, timelines, election phases, and clear beginner-friendly explanations.</p>
+
+          <div class="hero-actions">
+            <a class="primary-btn" href="#onboarding">Start Now</a>
+            <button class="secondary-btn" id="watchDemoButton" type="button">Watch Demo</button>
+            <button class="ghost-btn" id="scrollToAssistantButton" type="button">Ask VoteWise</button>
+          </div>
+
+          <div class="hero-stats" id="heroStats" aria-label="Platform highlights"></div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orb orb-outer"></div>
+          <div class="orb orb-middle"></div>
+          <div class="orb orb-core"></div>
+
+          <div class="floating-card card-a glass-card">
+            <span>Election timeline</span>
+            <strong>4 phases</strong>
+            <small>Registration, campaigning, voting day, counting</small>
+          </div>
+
+          <div class="floating-card card-b glass-card">
+            <span>Voter readiness</span>
+            <strong>Beginner friendly</strong>
+            <small>Step-by-step guidance with plain-English answers</small>
+          </div>
+
+          <div class="floating-card card-c glass-card">
+            <span>AI trust layer</span>
+            <strong>Fallback safe</strong>
+            <small>Clear explanations even when Gemini is offline</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-strip glass-card reveal-on-load" aria-label="Search and readiness controls">
+        <form class="search-bar" id="searchForm" role="search">
+          <label class="sr-only" for="knowledgeSearch">Search civic topics</label>
+          <input id="knowledgeSearch" type="search" placeholder="Search eligibility, documents, timelines, voting, myths, FAQ..." autocomplete="off">
+          <button class="secondary-btn" type="submit">Search</button>
+        </form>
+        <div class="status-chip" id="statusBadge">Needs setup</div>
+      </section>
+
+      <section class="section-grid">
+        <section class="panel glass-card reveal-on-load" id="onboarding" aria-labelledby="onboardingTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Personalized onboarding</p>
+              <h3 id="onboardingTitle">Build your civic profile</h3>
+            </div>
+            <span class="section-note" id="onboardingHint">Step 1 of 4</span>
+          </div>
+
+          <div class="progress-shell" aria-hidden="true"><span id="onboardingProgress"></span></div>
+          <div class="wizard-stage" id="onboardingStage"></div>
+
+          <div class="wizard-actions">
+            <button class="secondary-btn" id="onboardingBack" type="button">Back</button>
+            <button class="primary-btn" id="onboardingNext" type="button">Continue</button>
+          </div>
+
+          <div class="profile-summary" id="profileSummary" aria-live="polite"></div>
+        </section>
+
+        <section class="panel glass-card reveal-on-load" id="assistant" aria-labelledby="assistantTitle">
+          <div class="section-heading chat-heading">
+            <div>
+              <p class="eyebrow">AI civic assistant</p>
+              <h3 id="assistantTitle">Ask VoteWise anything</h3>
+            </div>
+            <button class="secondary-btn" id="resetConversationButton" type="button">Reset</button>
+          </div>
+
+          <div class="chat-shell">
+            <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Conversation"></div>
+            <div class="typing-dots hidden" id="typingIndicator" aria-hidden="true"><span></span><span></span><span></span></div>
+
+            <div class="quick-prompt-grid" id="quickPromptGrid" aria-label="Quick prompts"></div>
+
+            <form class="composer" id="composerForm">
+              <label class="sr-only" for="messageInput">Type your civic question</label>
+              <textarea id="messageInput" rows="2" placeholder="Ask about eligibility, required documents, election phases, or where to vote..."></textarea>
+              <div class="composer-actions">
+                <button class="icon-pill" id="micButton" type="button" aria-label="Use speech to text">Mic</button>
+                <button class="primary-btn compact" id="sendButton" type="submit">Send</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </section>
+
+      <section class="section-grid compact-grid">
+        <section class="panel glass-card reveal-on-load" id="timeline" aria-labelledby="timelineTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Election timeline</p>
+              <h3 id="timelineTitle">Follow the electoral journey</h3>
+            </div>
+            <span class="section-note">Interactive phases</span>
+          </div>
+          <div class="timeline-track" id="timelineTrack"></div>
+          <div class="timeline-detail" id="timelineDetail"></div>
+        </section>
+
+        <section class="panel glass-card reveal-on-load" id="guide" aria-labelledby="guideTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Step-by-step voting guide</p>
+              <h3 id="guideTitle">Vote with confidence</h3>
+            </div>
+            <span class="section-note">Four steps</span>
+          </div>
+          <div class="guide-progress" id="guideProgress"></div>
+          <div class="guide-detail" id="guideDetail"></div>
+          <div class="wizard-actions">
+            <button class="secondary-btn" id="guideBack" type="button">Previous</button>
+            <button class="primary-btn" id="guideNext" type="button">Next</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="section-grid compact-grid">
+        <section class="panel glass-card reveal-on-load" id="quiz" aria-labelledby="quizTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Civic quiz mode</p>
+              <h3 id="quizTitle">Test what you know</h3>
+            </div>
+            <span class="section-note" id="quizScore">0 / 0</span>
+          </div>
+          <div id="quizCard"></div>
+        </section>
+
+        <section class="panel glass-card reveal-on-load" id="myths" aria-labelledby="mythsTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Myth vs fact</p>
+              <h3 id="mythsTitle">Clear the confusion</h3>
+            </div>
+            <span class="section-note">Trusted basics</span>
+          </div>
+          <div class="myth-grid" id="mythGrid"></div>
+        </section>
+      </section>
+
+      <section class="panel glass-card reveal-on-load" id="faq" aria-labelledby="faqTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FAQ and civic tips</p>
+            <h3 id="faqTitle">Find answers fast</h3>
+          </div>
+          <span class="section-note" id="faqCount">0 results</span>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-list" id="faqList"></div>
+          <aside class="tips-rail">
+            <div class="tips-card glass-card">
+              <p class="eyebrow">Civic tips</p>
+              <div id="tipsRail"></div>
+            </div>
+            <div class="stats-card glass-card" id="statsCard"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>VoteWise AI blends civic education, conversational AI, and polished motion design for clear voter guidance.</p>
+    </footer>
+  </div>
+
+  <dialog class="settings-dialog glass-card" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="settings-panel" id="settingsForm">
+      <div class="section-heading modal-heading">
+        <div>
+          <p class="eyebrow">AI controls</p>
+          <h3 id="settingsTitle">Gemini and experience settings</h3>
+        </div>
+        <button class="icon-pill" type="submit" value="cancel" aria-label="Close settings">Close</button>
+      </div>
+
+      <label class="field-group">
+        <span>Gemini API key</span>
+        <input id="apiKeyInput" type="password" placeholder="Paste your Google Gemini API key">
+        <small>Stored locally in your browser. If empty, VoteWise uses safe fallback answers.</small>
+      </label>
+
+      <label class="field-group">
+        <span>Preferred language</span>
+        <select id="languageInput">
+          <option>English</option>
+          <option>Spanish</option>
+          <option>French</option>
+          <option>Hindi</option>
+          <option>Arabic</option>
+          <option>Portuguese</option>
+        </select>
+      </label>
+
+      <div class="settings-toggle-row">
+        <button class="secondary-btn" id="voiceNarrationToggle" type="button" aria-pressed="false">Voice narration</button>
+        <button class="secondary-btn" id="reducedMotionToggle" type="button" aria-pressed="false">Reduced motion</button>
+      </div>
+
+      <div class="settings-actions">
+        <button class="secondary-btn" id="clearDataButton" type="button">Clear saved data</button>
+        <button class="primary-btn" type="submit" value="save">Save settings</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="chatMessageTemplate">
+    <article class="message-bubble">
+      <div class="bubble-avatar"></div>
+      <div class="bubble-content">
+        <div class="bubble-text"></div>
+        <div class="bubble-meta"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
